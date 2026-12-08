@@ -147,3 +147,7 @@ scripts/demo_replies.py  offline example replies
 - Results are quick estimates for checking and early design, not a substitute for a full design calculation.
 - `/pipe` covers water at 20 °C only (no glycol or temperature correction) and straight pipe only (no fittings or minor losses).
 - The default carbon factor is B.C.-specific (Integrated Grid, 2025). B.C. publishes a new factor each year; update `DEFAULT_GRID_FACTOR` in `engbot/calcs.py` when it does.
+
+## Licence
+
+Code: MIT, see [LICENSE](LICENSE).
