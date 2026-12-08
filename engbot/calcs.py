@@ -231,15 +231,16 @@ def air_heat_kw(flow_l_s: float, delta_t_k: float) -> float:
 # Carbon
 # =====================================================================
 
-# UK Government GHG Conversion Factors for Company Reporting 2025 (DESNZ/Defra),
-# "UK electricity" (generation), kg CO2e per kWh. Excludes transmission and
-# distribution losses. Published 10 June 2025:
-# https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025
-DEFAULT_GRID_FACTOR = 0.177
+# Government of B.C., "Electricity emission intensity factors for grid-connected
+# entities": 2025 factor for the B.C. Integrated Grid, 22.8 tCO2e/GWh
+# (= 0.0228 kg CO2e/kWh), page last updated 26 May 2026, read 8 December 2026:
+# https://www2.gov.bc.ca/gov/content/environment/climate-change/data/electricity
+# The Fort Nelson Grid (531.4 tCO2e/GWh for 2025) is not covered by this default.
+DEFAULT_GRID_FACTOR = 0.0228
 DEFAULT_GRID_FACTOR_SOURCE = (
-    "UK Government GHG Conversion Factors 2025 (DESNZ), UK electricity generation, "
-    "0.177 kg CO2e/kWh, excludes T&D losses - "
-    "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025"
+    "Government of B.C., 2025 electricity emission intensity factor, B.C. Integrated Grid, "
+    "22.8 tCO2e/GWh (0.0228 kg CO2e/kWh) - "
+    "https://www2.gov.bc.ca/gov/content/environment/climate-change/data/electricity"
 )
 
 
@@ -256,7 +257,7 @@ class CarbonResult:
 
 
 def carbon_kg(kwh: float, factor_kg_per_kwh: float | None = None) -> CarbonResult:
-    """kg CO2e = kWh * grid factor. Without a factor, the documented UK 2025
+    """kg CO2e = kWh * grid factor. Without a factor, the documented B.C. 2025
     default is used and its source is returned with the result."""
     _require_positive("Energy", kwh)
     if factor_kg_per_kwh is None:

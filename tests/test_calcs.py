@@ -243,13 +243,13 @@ def test_heat_rejects_bad_input(func, args) -> None:  # type: ignore[no-untyped-
 
 
 def test_carbon_default_factor_is_documented() -> None:
-    # 12 000 kWh × 0.177 kg/kWh = 2124 kg CO2e
+    # 12 000 kWh × 0.0228 kg/kWh = 273.6 kg CO2e
     r = calcs.carbon_kg(12000)
-    assert r.kg_co2e == pytest.approx(2124.0)
-    assert r.tonnes_co2e == pytest.approx(2.124)
-    assert r.factor_kg_per_kwh == 0.177
-    assert "GHG Conversion Factors 2025" in r.source
-    assert r.source.endswith("greenhouse-gas-reporting-conversion-factors-2025")
+    assert r.kg_co2e == pytest.approx(273.6)
+    assert r.tonnes_co2e == pytest.approx(0.2736)
+    assert r.factor_kg_per_kwh == 0.0228
+    assert "B.C. Integrated Grid" in r.source
+    assert r.source.endswith("climate-change/data/electricity")
 
 
 def test_carbon_user_factor() -> None:

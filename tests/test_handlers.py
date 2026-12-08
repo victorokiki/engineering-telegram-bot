@@ -147,9 +147,9 @@ async def test_heat_bad_arguments(args: tuple[str, ...]) -> None:
 
 async def test_carbon_default_factor_cites_source() -> None:
     text = await call(handlers.carbon_command, "12000")
-    assert text.startswith("12,000 kWh × 0.177 kg CO2e/kWh = 2,124 kg CO2e (2.124 t)")
-    assert "GHG Conversion Factors 2025" in text
-    assert "https://www.gov.uk/" in text
+    assert text.startswith("12,000 kWh × 0.0228 kg CO2e/kWh = 273.6 kg CO2e (0.2736 t)")
+    assert "B.C. Integrated Grid" in text
+    assert "https://www2.gov.bc.ca/" in text
 
 
 async def test_carbon_user_factor() -> None:

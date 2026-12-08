@@ -51,8 +51,8 @@ Basis: 500 L/s air, ΔT 10 K, Q = m·cp·ΔT
 Assumptions: air at about 20 °C, sea level: rho = 1.2 kg/m³, cp = 1.005 kJ/(kg·K) (Q[W] ≈ 1.206 × L/s × ΔT).
 
 > /carbon 12000
-12,000 kWh × 0.177 kg CO2e/kWh = 2,124 kg CO2e (2.124 t)
-Factor source: UK Government GHG Conversion Factors 2025 (DESNZ), UK electricity generation, 0.177 kg CO2e/kWh, excludes T&D losses - https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025
+12,000 kWh × 0.0228 kg CO2e/kWh = 273.6 kg CO2e (0.2736 t)
+Factor source: Government of B.C., 2025 electricity emission intensity factor, B.C. Integrated Grid, 22.8 tCO2e/GWh (0.0228 kg CO2e/kWh) - https://www2.gov.bc.ca/gov/content/environment/climate-change/data/electricity
 Grid factors vary a lot by country and year; pass your own as the second value.
 
 > /carbon 12000 0.38
@@ -79,7 +79,7 @@ The bot has **not** been run against Telegram yet: there is no bot token. The ha
 
 **`/heat`**: Q = m·cp·ΔT. Water: ρ = 998.2 kg/m³, cp = 4.182 kJ/(kg·K) at 20 °C. Air: ρ = 1.2 kg/m³, cp = 1.005 kJ/(kg·K), so Q[W] ≈ 1.206 × L/s × ΔT. `mass` uses water cp unless you give one. A negative ΔT gives a negative Q (cooling).
 
-**`/carbon`**: kg CO2e = kWh × factor. Default factor **0.177 kg CO2e/kWh**: UK electricity (generation, excluding transmission and distribution losses) from the [UK Government GHG Conversion Factors for Company Reporting 2025](https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025) (DESNZ). Grid intensity differs widely between countries and years, so for anywhere else, or for another reporting year, pass your own factor: `/carbon 12000 0.38`.
+**`/carbon`**: kg CO2e = kWh × factor. Default factor **0.0228 kg CO2e/kWh**: the Government of B.C.'s 2025 electricity emission intensity factor for the B.C. Integrated Grid, 22.8 tCO2e/GWh ([Electricity emission intensity factors for grid-connected entities](https://www2.gov.bc.ca/gov/content/environment/climate-change/data/electricity), page last updated 26 May 2026). It does not apply to the Fort Nelson Grid (531.4 tCO2e/GWh for 2025). Grid intensity differs widely between places and years, so for anywhere else, or for another reporting year, pass your own factor: `/carbon 12000 0.38`.
 
 **`/convert`**: pint with an alias table for engineering shorthand (`C`, `F`, `cfm`, `gpm`, `L/s`, `m3/h`, `TR`, `BTU/h`, `MBH`, `inwg`, `mmH2O`, `kWh`, `therm`, ...). Without the aliases pint would read `cfm` as centi-femto-metres and `C` as coulombs. Temperatures are absolute (20 C → 68 F), not differences. Units outside the six supported quantities are refused. Numbers must use a dot for decimals; `1,000` is refused rather than guessed.
 
@@ -146,4 +146,4 @@ scripts/demo_replies.py  offline example replies
 
 - Results are quick estimates for checking and early design, not a substitute for a full design calculation.
 - `/pipe` covers water at 20 °C only (no glycol or temperature correction) and straight pipe only (no fittings or minor losses).
-- The default carbon factor is UK-specific. A newer 2026 UK factor set has been published; update `DEFAULT_GRID_FACTOR` in `engbot/calcs.py` if you need it.
+- The default carbon factor is B.C.-specific (Integrated Grid, 2025). B.C. publishes a new factor each year; update `DEFAULT_GRID_FACTOR` in `engbot/calcs.py` when it does.
